@@ -1,0 +1,303 @@
+file 19548 1767269591                                           
+version 2
+run Variation-0-20260101-14:11:30-17220
+attr configname Variation
+attr datetime 20260101-14:11:30
+attr experiment Variation
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsf ""
+attr measurement ""
+attr network lte.simulations.networks.SingleCell
+attr processid 17220
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+param *.numUe 10
+param *.configurator.config "xmldoc(\"demo.xml\")"
+param *.numUe 3
+param **.ue[*].numApps 1
+param **.server.numApps 1
+param **.ue[*].app[0].typename "\"UdpVideoStreamClient\""
+param **.ue[*].app[0].serverAddress "\"server\""
+param **.ue[*].app[0].localPort 9999
+param **.ue[*].app[0].serverPort 3088
+param **.ue[*].app[0].startTime "uniform(0s, 0.02s)"
+param **.server.app[0].typename "\"UdpVideoStreamServer\""
+param **.server.app[0].videoSize 10MiB
+param **.server.app[0].localPort 3088
+param **.server.app[0].sendInterval 10ms
+param **.server.app[0].packetLen 1000B
+param **.ue[*].macCellId 1
+param **.ue[*].masterId 1
+param **.ue[*].mobilityType "\"RandomWaypointMobility\""
+param **.ue[*].mobility.initFromDisplayString false
+param **.ue[*].mobility.speed 2mps
+param **.ue[*].mobility.constraintAreaMinX 0m
+param **.ue[*].mobility.constraintAreaMinY 0m
+param **.ue[*].mobility.constraintAreaMaxX 500m
+param **.ue[*].mobility.constraintAreaMaxY 500m
+param **.ue[*].mobility.constraintAreaMinZ 0m
+param **.ue[*].mobility.constraintAreaMaxZ 0m
+param **.ppp[*].ipv4.assignAddress false
+param **.ppp[*].ipv4.address "\"\""
+param **.ppp[*].ipv4.netmask "\"\""
+param *.configurator.addStaticRoutes false
+param *.configurator.addDefaultRoutes false
+param *.configurator.optimizeRoutes false
+param **.numRbDl 6
+param **.numRbUl 6
+param **.binder.numBands 6
+param **.ueTxPower 26
+param **.eNodeBTxPower 40
+param **.ue[*].mac.recordStats true
+param **.ue[*].mac.recordThroughput true
+param **.eNB.mac.recordStats true
+
+vector 0 SingleCell.server.ppp[0].ppp transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr source transmissionStateChanged
+attr title "tx state, vector"
+vector 1 SingleCell.router.ppp[0].ppp transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr source transmissionStateChanged
+attr title "tx state, vector"
+vector 2 SingleCell.router.ppp[1].ppp transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr source transmissionStateChanged
+attr title "tx state, vector"
+vector 3 SingleCell.pgw.ppp[0].ppp transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr source transmissionStateChanged
+attr title "tx state, vector"
+vector 4 SingleCell.pgw.pppIf.ppp transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr source transmissionStateChanged
+attr title "tx state, vector"
+vector 5 SingleCell.eNB.pppIf.ppp transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr source transmissionStateChanged
+attr title "tx state, vector"
+vector 6 SingleCell.ue[0].lteNic.phy servingCell:vector ETV
+attr source servingCell
+attr title "ID of the serving eNodeB for the UE, vector"
+attr unit ""
+vector 7 SingleCell.ue[1].lteNic.phy servingCell:vector ETV
+attr source servingCell
+attr title "ID of the serving eNodeB for the UE, vector"
+attr unit ""
+vector 8 SingleCell.ue[2].lteNic.phy servingCell:vector ETV
+attr source servingCell
+attr title "ID of the serving eNodeB for the UE, vector"
+attr unit ""
+vector 9 SingleCell.ue[3].lteNic.phy servingCell:vector ETV
+attr source servingCell
+attr title "ID of the serving eNodeB for the UE, vector"
+attr unit ""
+vector 10 SingleCell.ue[4].lteNic.phy servingCell:vector ETV
+attr source servingCell
+attr title "ID of the serving eNodeB for the UE, vector"
+attr unit ""
+vector 11 SingleCell.ue[5].lteNic.phy servingCell:vector ETV
+attr source servingCell
+attr title "ID of the serving eNodeB for the UE, vector"
+attr unit ""
+vector 12 SingleCell.ue[6].lteNic.phy servingCell:vector ETV
+attr source servingCell
+attr title "ID of the serving eNodeB for the UE, vector"
+attr unit ""
+vector 13 SingleCell.ue[7].lteNic.phy servingCell:vector ETV
+attr source servingCell
+attr title "ID of the serving eNodeB for the UE, vector"
+attr unit ""
+vector 14 SingleCell.ue[8].lteNic.phy servingCell:vector ETV
+attr source servingCell
+attr title "ID of the serving eNodeB for the UE, vector"
+attr unit ""
+vector 15 SingleCell.ue[9].lteNic.phy servingCell:vector ETV
+attr source servingCell
+attr title "ID of the serving eNodeB for the UE, vector"
+attr unit ""
+vector 16 SingleCell.ue[5].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetSent
+attr title "packets sent, vector(packetBytes)"
+vector 17 SingleCell.ue[5].ipv4.ip packetDropNoRouteFound:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetDropReasonIsNoRouteFound(packetDropped)
+attr title "packet drop: no route found, vector(packetBytes)"
+vector 18 SingleCell.eNB.lteNic.mac avgServedBlocksUl:vector ETV
+attr source avgServedBlocksUl
+attr title "LTE Avg Served Blocks Ul, vector"
+attr unit blocks
+vector 19 SingleCell.eNB.lteNic.mac avgServedBlocksDl:vector ETV
+attr source avgServedBlocksDl
+attr title "LTE Avg Served Blocks Dl, vector"
+attr unit blocks
+vector 20 SingleCell.eNB.lteNic.mac receivedPacketFromLowerLayer:vector(packetBytes) ETV
+attr interpolationmode none
+attr source receivedPacketFromLowerLayer
+vector 21 SingleCell.ue[2].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetSent
+attr title "packets sent, vector(packetBytes)"
+vector 22 SingleCell.ue[2].ipv4.ip packetDropNoRouteFound:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetDropReasonIsNoRouteFound(packetDropped)
+attr title "packet drop: no route found, vector(packetBytes)"
+vector 23 SingleCell.ue[9].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetSent
+attr title "packets sent, vector(packetBytes)"
+vector 24 SingleCell.ue[9].ipv4.ip packetDropNoRouteFound:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetDropReasonIsNoRouteFound(packetDropped)
+attr title "packet drop: no route found, vector(packetBytes)"
+vector 25 SingleCell.ue[0].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetSent
+attr title "packets sent, vector(packetBytes)"
+vector 26 SingleCell.ue[0].ipv4.ip packetDropNoRouteFound:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetDropReasonIsNoRouteFound(packetDropped)
+attr title "packet drop: no route found, vector(packetBytes)"
+vector 27 SingleCell.ue[4].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetSent
+attr title "packets sent, vector(packetBytes)"
+vector 28 SingleCell.ue[4].ipv4.ip packetDropNoRouteFound:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetDropReasonIsNoRouteFound(packetDropped)
+attr title "packet drop: no route found, vector(packetBytes)"
+vector 29 SingleCell.ue[6].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetSent
+attr title "packets sent, vector(packetBytes)"
+vector 30 SingleCell.ue[6].ipv4.ip packetDropNoRouteFound:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetDropReasonIsNoRouteFound(packetDropped)
+attr title "packet drop: no route found, vector(packetBytes)"
+vector 31 SingleCell.ue[1].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetSent
+attr title "packets sent, vector(packetBytes)"
+vector 32 SingleCell.ue[1].ipv4.ip packetDropNoRouteFound:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetDropReasonIsNoRouteFound(packetDropped)
+attr title "packet drop: no route found, vector(packetBytes)"
+vector 33 SingleCell.ue[3].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetSent
+attr title "packets sent, vector(packetBytes)"
+vector 34 SingleCell.ue[3].ipv4.ip packetDropNoRouteFound:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetDropReasonIsNoRouteFound(packetDropped)
+attr title "packet drop: no route found, vector(packetBytes)"
+vector 35 SingleCell.ue[7].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetSent
+attr title "packets sent, vector(packetBytes)"
+vector 36 SingleCell.ue[7].ipv4.ip packetDropNoRouteFound:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetDropReasonIsNoRouteFound(packetDropped)
+attr title "packet drop: no route found, vector(packetBytes)"
+vector 37 SingleCell.ue[8].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetSent
+attr title "packets sent, vector(packetBytes)"
+vector 38 SingleCell.ue[8].ipv4.ip packetDropNoRouteFound:vector(packetBytes) ETV
+attr interpolationmode none
+attr source packetDropReasonIsNoRouteFound(packetDropped)
+attr title "packet drop: no route found, vector(packetBytes)"
+0	9092 9 0 0 0 0 1 0 0 0 0
+1	9101 9 0 0 0 0 1 0 0 0 0
+2	9110 9 0 0 0 0 1 0 0 0 0
+3	9119 9 0 0 0 0 1 0 0 0 0
+4	9128 9 0 0 0 0 1 0 0 0 0
+5	9137 9 0 0 0 0 1 0 0 0 0
+6	9146 9 0 0 0 0 1 1 1 1 1
+7	9155 9 0 0 0 0 1 1 1 1 1
+8	9164 9 0 0 0 0 1 1 1 1 1
+9	9173 9 0 0 0 0 1 1 1 1 1
+10	9182 10 0 0 0 0 1 1 1 1 1
+11	9192 10 0 0 0 0 1 1 1 1 1
+12	9202 10 0 0 0 0 1 1 1 1 1
+13	9212 10 0 0 0 0 1 1 1 1 1
+14	9222 10 0 0 0 0 1 1 1 1 1
+15	9232 10 0 0 0 0 1 1 1 1 1
+16	9242 24 18 18 0.000784210782 0.000784210782 1 9 9 9 81
+17	9266 25 19 19 0.000784210782 0.000784210782 1 29 29 29 841
+18	9291 2211 32 2572 0.001 0.134 134 0 0 0 0
+19	11502 2211 32 2572 0.001 0.134 134 0 0 0 0
+20	13713 3610 57 2491 0.002 0.128 220 1 1 220 220
+21	17323 24 90 90 0.003393562417 0.003393562417 1 9 9 9 81
+22	17347 25 91 91 0.003393562417 0.003393562417 1 29 29 29 841
+23	17372 24 96 96 0.003613212416 0.003613212416 1 9 9 9 81
+24	17396 25 97 97 0.003613212416 0.003613212416 1 29 29 29 841
+25	17421 24 126 126 0.00501041167 0.00501041167 1 9 9 9 81
+26	17445 25 127 127 0.00501041167 0.00501041167 1 29 29 29 841
+27	17470 25 132 132 0.005362185268 0.005362185268 1 9 9 9 81
+28	17495 26 133 133 0.005362185268 0.005362185268 1 29 29 29 841
+29	17521 25 138 138 0.005431005782 0.005431005782 1 9 9 9 81
+30	17546 26 139 139 0.005431005782 0.005431005782 1 29 29 29 841
+31	17572 25 166 166 0.006058096215 0.006058096215 1 9 9 9 81
+32	17597 26 167 167 0.006058096215 0.006058096215 1 29 29 29 841
+33	17623 25 226 226 0.008340594857 0.008340594857 1 9 9 9 81
+34	17648 26 227 227 0.008340594857 0.008340594857 1 29 29 29 841
+35	17674 25 344 344 0.014524865733 0.014524865733 1 9 9 9 81
+36	17699 26 345 345 0.014524865733 0.014524865733 1 29 29 29 841
+37	17725 25 408 408 0.018081016308 0.018081016308 1 9 9 9 81
+38	17750 26 409 409 0.018081016308 0.018081016308 1 29 29 29 841
+vector 39 SingleCell.ue[0].app[0] throughput:vector ETV
+attr source throughput(packetReceived)
+attr title "throughput, vector"
+attr unit bps
+vector 40 SingleCell.ue[1].app[0] throughput:vector ETV
+attr source throughput(packetReceived)
+attr title "throughput, vector"
+attr unit bps
+vector 41 SingleCell.ue[2].app[0] throughput:vector ETV
+attr source throughput(packetReceived)
+attr title "throughput, vector"
+attr unit bps
+vector 42 SingleCell.ue[3].app[0] throughput:vector ETV
+attr source throughput(packetReceived)
+attr title "throughput, vector"
+attr unit bps
+vector 43 SingleCell.ue[4].app[0] throughput:vector ETV
+attr source throughput(packetReceived)
+attr title "throughput, vector"
+attr unit bps
+vector 44 SingleCell.ue[5].app[0] throughput:vector ETV
+attr source throughput(packetReceived)
+attr title "throughput, vector"
+attr unit bps
+vector 45 SingleCell.ue[6].app[0] throughput:vector ETV
+attr source throughput(packetReceived)
+attr title "throughput, vector"
+attr unit bps
+vector 46 SingleCell.ue[7].app[0] throughput:vector ETV
+attr source throughput(packetReceived)
+attr title "throughput, vector"
+attr unit bps
+vector 47 SingleCell.ue[8].app[0] throughput:vector ETV
+attr source throughput(packetReceived)
+attr title "throughput, vector"
+attr unit bps
+vector 48 SingleCell.ue[9].app[0] throughput:vector ETV
+attr source throughput(packetReceived)
+attr title "throughput, vector"
+attr unit bps
+39	19226 32 2577 2577 0.1 0.134 2 0 0 0 0
+40	19258 32 2577 2577 0.1 0.134 2 0 0 0 0
+41	19290 32 2577 2577 0.1 0.134 2 0 0 0 0
+42	19322 32 2577 2577 0.1 0.134 2 0 0 0 0
+43	19354 32 2577 2577 0.1 0.134 2 0 0 0 0
+44	19386 32 2577 2577 0.1 0.134 2 0 0 0 0
+45	19418 32 2577 2577 0.1 0.134 2 0 0 0 0
+46	19450 32 2577 2577 0.1 0.134 2 0 0 0 0
+47	19482 32 2577 2577 0.1 0.134 2 0 0 0 0
+48	19514 32 2577 2577 0.1 0.134 2 0 0 0 0
+

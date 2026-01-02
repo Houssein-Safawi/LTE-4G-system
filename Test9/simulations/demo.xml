@@ -1,0 +1,5 @@
+<config>
+    <interface hosts="ue[*]" address="10.0.0.x" netmask="255.255.255.0"/>
+    <interface hosts="server" address="10.0.1.x" netmask="255.255.255.0"/>
+</config>
+
